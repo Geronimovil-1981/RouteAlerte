@@ -1,0 +1,10 @@
+# Copiez ce fichier en "local.properties" puis remplissez vos valeurs.
+# sdk.dir est ajouté automatiquement par Android Studio.
+
+# Supabase (Project Settings > API). Laissez vide pour le mode démo hors ligne.
+supabase.url=https://VOTRE-PROJET.supabase.co
+supabase.anonKey=VOTRE_CLE_ANON
+
+# Optionnel : serveurs de calcul d'itinéraire et de carte
+#osrm.url=https://router.project-osrm.org
+#map.styleUrl=https://tiles.openfreemap.org/styles/liberty
