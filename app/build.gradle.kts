@@ -11,7 +11,12 @@ val localProps = Properties().apply {
     if (f.exists()) f.inputStream().use { load(it) }
 }
 
-/** Lit une valeur dans local.properties, sinon dans une variable d'environnement (CI). */
+/**
+ * Lit une valeur dans local.properties, sinon dans une variable d'environnement (CI),
+ * sinon la valeur par défaut. La base Supabase RouteAlerte est configurée par défaut :
+ * la clé "anon" est publique par conception (elle est incluse dans chaque APK) et ne donne
+ * accès qu'à la vue active_reports et aux fonctions create_report / vote_report.
+ */
 fun cfg(key: String, env: String, default: String = ""): String =
     localProps.getProperty(key)?.takeIf { it.isNotBlank() }
         ?: System.getenv(env)?.takeIf { it.isNotBlank() }
@@ -28,8 +33,8 @@ android {
         versionCode = 1
         versionName = "1.0"
 
-        buildConfigField("String", "SUPABASE_URL", "\"${cfg("supabase.url", "SUPABASE_URL")}\"")
-        buildConfigField("String", "SUPABASE_ANON_KEY", "\"${cfg("supabase.anonKey", "SUPABASE_ANON_KEY")}\"")
+        buildConfigField("String", "SUPABASE_URL", "\"${cfg("supabase.url", "SUPABASE_URL", "https://wsdujogrosmjofppzbyr.supabase.co")}\"")
+        buildConfigField("String", "SUPABASE_ANON_KEY", "\"${cfg("supabase.anonKey", "SUPABASE_ANON_KEY", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndzZHVqb2dyb3Ntam9mcHB6YnlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMDUwOTEsImV4cCI6MjExMTg4MTA5MX0.-rQzPa3xh00CXtI-_-u_KH2_ql9bm-irNstxlYqrbH8")}\"")
         buildConfigField("String", "OSRM_URL", "\"${cfg("osrm.url", "OSRM_URL", "https://router.project-osrm.org")}\"")
         buildConfigField("String", "MAP_STYLE_URL", "\"${cfg("map.styleUrl", "MAP_STYLE_URL", "https://tiles.openfreemap.org/styles/liberty")}\"")
     }

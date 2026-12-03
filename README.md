@@ -22,7 +22,12 @@ d'adresse Nominatim, base de données Supabase (offre gratuite).
 Pour respecter le décret n° 2021-468, la table `restricted_zones` de Supabase permet de
 masquer les contrôles dans une zone et sur une période notifiées par la préfecture.
 
-## 1. Créer la base de données (5 min, gratuit)
+## 1. Base de données
+
+Une base Supabase est **déjà créée et configurée** (projet `routealerte`, hébergé à Paris) :
+l'appli s'y connecte automatiquement, rien à faire.
+
+Pour utiliser une autre base à la place :
 
 1. Crée un compte sur https://supabase.com puis un nouveau projet.
 2. Ouvre **SQL Editor → New query**, colle le contenu de `supabase/schema.sql` et clique sur **Run**.
@@ -33,17 +38,21 @@ Sans Supabase, l'appli marche quand même en **mode démo** : les signalements r
 ## 2a. Compiler avec Android Studio
 
 1. Installe Android Studio (gratuit) puis ouvre le dossier `RouteAlerte`.
-2. Copie `local.properties.example` en `local.properties` et mets-y ton URL et ta clé Supabase.
-3. Branche ton téléphone (mode développeur + débogage USB) et clique sur ▶ **Run**.
+2. Branche ton téléphone (mode développeur + débogage USB) et clique sur ▶ **Run**.
    Ou bien **Build → Build APK(s)** pour obtenir le fichier APK.
 
 ## 2b. Ou compiler sur GitHub, sans rien installer
 
 1. Mets ce dossier dans un dépôt GitHub.
-2. Dans **Settings → Secrets and variables → Actions**, ajoute `SUPABASE_URL` et `SUPABASE_ANON_KEY`.
-3. Chaque push lance la compilation (onglet **Actions**). L'APK est à télécharger dans la section
+2. Chaque push lance la compilation (onglet **Actions**). L'APK est à télécharger dans la section
    **Artifacts** du build terminé.
-4. Copie l'APK sur ton téléphone et ouvre-le (autorise l'installation d'applis inconnues).
+3. Copie l'APK sur ton téléphone et ouvre-le (autorise l'installation d'applis inconnues).
+
+## Bloquer les contrôles sur une zone (interdiction préfectorale)
+
+Dans Supabase → **Table Editor → restricted_zones**, ajoute une ligne : latitude, longitude,
+rayon en mètres, début et fin. Pendant cette période, les contrôles de police de la zone
+ne sont plus envoyés aux téléphones.
 
 ## Limites à connaître
 
