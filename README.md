@@ -31,7 +31,7 @@ Pour utiliser une autre base à la place :
 
 1. Crée un compte sur https://supabase.com puis un nouveau projet.
 2. Ouvre **SQL Editor → New query**, colle le contenu de `supabase/schema.sql` et clique sur **Run**.
-3. Dans **Project Settings → API**, copie l'**URL du projet** et la clé **anon public**.
+3. Dans **Project Settings → API**, copie l'**URL du projet** et la clé **anon public**, puis mets-les dans `local.properties` (voir `local.properties.example`).
 
 Sans Supabase, l'appli marche quand même en **mode démo** : les signalements restent sur le téléphone.
 
